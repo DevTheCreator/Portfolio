@@ -454,7 +454,7 @@
      ---------------------------------------------------------- */
   (function reveal() {
     const targets = document.querySelectorAll(
-      '.section-head, .step, .work-card, .spec, .sector-pill, .contact-wrapper, .iframe-wrapper'
+      '.section-head, .step, .work-card, .spec, .sector-pill, .contact-wrapper, .video-wrapper'
     );
     if (!targets.length) return;
 
@@ -480,18 +480,14 @@
   })();
 
   /* ----------------------------------------------------------
-     LOADER ORBITAL — estados de carregamento de iframes
-     (forward-compatible: ativa quando houver <iframe> real)
+     VÍDEOS — mostra o <video> só quando o arquivo existe;
+     caso contrário mantém o placeholder com o caminho esperado
      ---------------------------------------------------------- */
-  document.querySelectorAll('.iframe-wrapper iframe').forEach(frame => {
-    const wrap = frame.closest('.iframe-wrapper');
-    const loader = document.createElement('div');
-    loader.className = 'orbital';
-    loader.style.cssText = 'position:absolute;inset:0;margin:auto;z-index:2';
-    loader.innerHTML = '<span></span><span></span><span></span>';
-    wrap.style.position = 'relative';
-    wrap.appendChild(loader);
-    frame.addEventListener('load', () => loader.remove());
+  document.querySelectorAll('.video-stage video').forEach(video => {
+    const stage = video.closest('.video-stage');
+    const ready = () => stage.classList.add('is-ready');
+    if (video.readyState >= 1) ready();
+    video.addEventListener('loadedmetadata', ready);
   });
 
   /* ----------------------------------------------------------
