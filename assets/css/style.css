@@ -895,7 +895,7 @@ section[id] { scroll-margin-top: 90px; }
 }
 
 .dashboards-section { background: var(--obsidian); }
-.dashboards-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-sm); align-items: start; }
+.dashboards-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-md); }
 
 .video-wrapper {
   background: var(--graphite);
@@ -911,23 +911,24 @@ section[id] { scroll-margin-top: 90px; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 1rem;
+  padding: 1rem var(--sp-md);
   border-bottom: 1px solid var(--stroke);
   background: var(--graphite-2);
 }
 .video-header h4 { color: var(--steel); font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.04em; }
 .video-info {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0 0.75rem 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+  padding: 0 var(--sp-md) var(--sp-md);
 }
-.video-info p { color: var(--ink-muted); font-size: 0.82rem; line-height: 1.6; }
+.video-info p { color: var(--ink-muted); font-size: 0.92rem; max-width: 70ch; }
 .video-stage {
   position: relative;
   aspect-ratio: 16 / 9;
-  margin: 0.75rem;
+  margin: var(--sp-md);
   border-radius: var(--r-sm);
   overflow: hidden;
   background: #000;
@@ -959,9 +960,9 @@ section[id] { scroll-margin-top: 90px; }
     var(--graphite-2);
 }
 .video-stage.is-ready .video-placeholder { display: none; }
-.video-placeholder svg { width: 32px; height: 32px; opacity: 0.3; color: var(--steel); }
+.video-placeholder svg { opacity: 0.3; color: var(--steel); }
 .video-placeholder p {
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   color: var(--ink-faint);
   text-align: center;
   max-width: 420px;
@@ -1051,10 +1052,10 @@ section[id] { scroll-margin-top: 90px; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* Galerias (categorias e subcategorias): 4 colunas → 2 → 1 */
+/* Galeria de categorias: 4 colunas → 2 → 1 */
 @media (max-width: 1000px) {
-  .card-grid, .dashboards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .card-grid, .dashboards-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
 }
